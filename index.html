@@ -80,9 +80,10 @@
   @keyframes pulse{50%{opacity:.25}}
 
   /* ---------- hub ---------- */
-  #hub{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:4vw;padding:12vh 7vw}
+  #hub,#sect{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:4vw;padding:12vh 7vw}
   .hhead{position:absolute;top:10vh;left:7vw;right:7vw;display:flex;justify-content:space-between;font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--dim)}
   .hhead b{color:var(--glow);font-weight:400}
+  .hhead span:last-child{white-space:nowrap;margin-left:16px}
   .mlist{list-style:none}
   .mlist button{display:flex;align-items:baseline;gap:1.3em;width:100%;text-align:left;padding:.3em 0;font-family:var(--serif);font-weight:300;
     font-size:clamp(19px,min(2.15vw,4.2vh),38px);line-height:1.15;white-space:nowrap;color:rgba(239,234,226,.3);position:relative;transition:color .35s,transform .45s cubic-bezier(.2,.7,.1,1),text-shadow .35s}
@@ -92,13 +93,31 @@
   .mlist button::before{content:'';position:absolute;left:-2.2vw;top:50%;width:1.3vw;height:1px;background:var(--rose);transform:scaleX(0);transform-origin:left;transition:transform .45s;box-shadow:0 0 10px var(--rose)}
   .mlist .sel{color:var(--bone);transform:translateX(1.4vw);text-shadow:0 0 24px rgba(255,190,200,.45)}
   .mlist .sel::before{transform:scaleX(1)}.mlist .sel small{color:var(--rose)}
-  #hub.on .mlist li,#clear.on .mlist li{animation:slidein .7s cubic-bezier(.2,.7,.1,1) both}
+  #hub.on .mlist li,#sect.on .mlist li,#clear.on .mlist li{animation:slidein .7s cubic-bezier(.2,.7,.1,1) both}
   @keyframes slidein{from{opacity:0;transform:translateX(-40px)}}
   .prev{text-align:center;pointer-events:none}
   .prev .time{font-size:10px;letter-spacing:.4em;color:var(--dim);margin-bottom:2vh}
   .prev .stat{font-family:var(--serif);font-weight:300;font-size:clamp(56px,8vw,140px);line-height:1;color:var(--glow);text-shadow:0 0 50px rgba(255,190,170,.45)}
   .prev .unit{font-size:10px;letter-spacing:.35em;color:#c9c2d6;text-transform:uppercase;margin-top:10px}
   .prev p{margin:3vh auto 0;max-width:360px;font-size:14px;line-height:1.7;color:#d3cde0}
+  .prev .stat.rose{color:#ff7fa3;text-shadow:0 0 50px rgba(255,110,150,.5)}
+  .prev .stat.txt{font-size:clamp(26px,2.6vw,44px);line-height:1.22;max-width:520px;margin:0 auto;color:var(--bone);text-shadow:0 0 30px rgba(255,190,170,.25)}
+  .prev .stat.txt i{color:var(--glow)}
+  /* chapter section select */
+  .slist{max-height:72vh;overflow-y:auto;scrollbar-width:none;position:relative;padding:4px 0 4px 2.6vw;margin-left:-2.6vw}
+  .slist::-webkit-scrollbar{display:none}
+  .slist button{font-size:clamp(15px,min(1.45vw,2.6vh),24px);padding:.26em 0;gap:1em}
+  .slist small{min-width:3.6em}
+  .slist.few button{font-size:clamp(20px,min(2.15vw,4.2vh),38px);padding:.32em 0}
+  .slist .chk{margin-left:.8em;color:var(--glow);font-size:11px;letter-spacing:0}
+  .slist .seen button:not(.sel){color:rgba(239,234,226,.52)}
+  .slist .grp{font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:#ff7fa3;margin:2.4vh 0 .6vh;opacity:.85}
+  .slist .grp:first-child{margin-top:0}
+  .mlist .locked{color:rgba(239,234,226,.16);cursor:default}
+  .mlist .locked .chk{opacity:1;letter-spacing:.3em;text-transform:uppercase}
+  .mlist .locked.sel{color:rgba(239,234,226,.42);text-shadow:none}
+  .shake{animation:shake .4s}
+  @keyframes shake{25%{translate:-6px 0}75%{translate:6px 0}}
   .prev.swap>*{animation:swap .5s cubic-bezier(.2,.7,.1,1) both}
   @keyframes swap{from{opacity:0;transform:translateY(12px);filter:blur(6px)}}
 
@@ -176,7 +195,10 @@
   .nav .count{margin-left:auto;font-size:10px;letter-spacing:.3em;color:var(--dim);text-transform:uppercase}
 
   @media (max-width:820px){
-    #hub{grid-template-columns:1fr;align-content:center;gap:4vh;padding:14vh 7vw}
+    #hub,#sect{grid-template-columns:1fr;align-content:center;gap:4vh;padding:14vh 7vw}
+    #sect{gap:2.4vh;padding:12vh 6vw 9vh}
+    .slist{max-height:54vh}.slist button{font-size:15px}.slist.few button{font-size:19px}
+    #sect .prev .stat{font-size:44px}.prev .stat.txt{font-size:19px!important}
     .prev{order:-1}.prev .stat{font-size:56px}.prev p{display:none}
     #panel{top:9vh;transform:none;width:auto;right:6vw}
     #panel.out{transform:translateY(14px)}
@@ -212,14 +234,14 @@
   <span id="clock">02:14</span>
 </div>
 <div class="hud bot">
-  <span>42 thoughts · 42 students</span>
+  <span>FPT University · Research project</span>
   <span class="keys" id="keys"></span>
   <button id="menuBtn">Menu <kbd>M</kbd></button>
 </div>
 
 <div class="intro" id="intro">
   <p>Group 3 presents</p>
-  <p>42 students · one question</p>
+  <p>AI chatbots · emotional support</p>
   <p><em>It's 2 a.m. Who do you talk to?</em></p>
   <span class="hint">Click anywhere to skip</span>
   <button class="skip" id="skip">Skip ›</button>
@@ -244,7 +266,7 @@
 <section class="screen" id="title">
   <div class="pre">FPT University · Group 3</div>
   <h1>AI Chatbots as a Source of <i>Emotional Support</i> Among FPT University Students</h1>
-  <div class="sub">42 students answered our survey. Each thought drifting past stands for one of them.</div>
+  <div class="sub">How do FPT University students use AI chatbots for emotional support, and what benefits and limitations do they perceive?</div>
   <button id="startBtn">Press Enter to start</button>
 </section>
 
@@ -253,6 +275,13 @@
   <div class="hhead"><span>Chapter select</span><span>Explored <b id="explored">0</b> / 6</span></div>
   <ol class="mlist" id="mlist"></ol>
   <div class="prev" id="prev"><div class="time" id="ptime"></div><div class="stat" id="pstat"></div><div class="unit" id="punit"></div><p id="pdesc"></p></div>
+</section>
+
+<!-- CHAPTER: SECTION SELECT -->
+<section class="screen" id="sect">
+  <div class="hhead"><span id="sxK"></span><span>Seen <b id="sxDone">0</b> / <b id="sxTot">0</b></span></div>
+  <ol class="mlist slist" id="slist"></ol>
+  <div class="prev" id="sprev"><div class="time" id="stime"></div><div class="stat" id="sstat"></div><div class="unit" id="sunit"></div><p id="sdesc"></p></div>
 </section>
 
 <!-- CHAPTER CLEAR -->
@@ -269,7 +298,7 @@
   <div id="panel" aria-live="polite"><div class="k" id="sk"></div><h2 id="sh"></h2><div class="b" id="sb"></div></div>
   <div id="viz"></div>
   <div class="nav">
-    <button class="arr" id="prevBtn" aria-label="Previous">←</button>
+    <button class="arr" id="prevBtn" aria-label="Back">←</button>
     <button class="arr" id="nextBtn" aria-label="Next">→</button>
     <div id="dots"></div>
     <span class="count" id="count"></span>
@@ -319,6 +348,18 @@ const PRODUCTS = [
   const multi = (q, n, who, h, rows, extra, hero) => ({ k: `Chapter IV · ${q} · ${n} ${who} · multiple answers`, h, b: extra || '', viz: { t: 'beams', n, rows, hero } });
   const single = (q, n, who, h, rows, extra, hero) => ({ k: `Chapter IV · ${q} · ${n} ${who}`, h, b: extra || '', viz: { t: 'beams', n, rows, hero } });
 
+  // Section-select entries per chapter, in step order. locked: shown with "soon", no step yet.
+  const S = (code, label, group) => ({ code, label, group });
+  const SECT = {
+    issue: [S('01', 'The issue'), S('02', 'Research question'), S('03', 'Narrowing the focus')],
+    methods: [S('01', 'The survey'), S('02', 'Branching at Q2'), S('03', 'Path A · AI users'), S('04', 'Path B · non-users')],
+    findings: [S('Q1', 'Year of study', 'Everyone'), S('Q2', 'How often they use AI'),
+      S('Q3', 'When they turn to AI', 'AI users · 31'), S('Q4', 'What they ask AI for'), S('Q5', 'Why they choose AI'), S('Q6', 'Benefits they notice'),
+      S('Q7', 'Limitations they notice'), S('Q8', 'How they feel afterwards'), S('Q9', 'AI vs. friends & family'), S('Q10', 'What AI should improve'),
+      S('N1', 'Why not AI', 'Non-users · 11'), S('N2', 'Where they turn instead'), S('N3', 'How they reach support'), S('N4', 'How helpful it is'), S('N5', 'Would they try AI?')],
+    conclusion: [S('01', 'How they use it', 'Answer'), S('02', 'Benefits'), S('03', 'Limitations'), S('04', 'In one line'), S('05', 'Limits & data notes', 'Appendices')]
+  };
+
   const CH = [
     { id: 'team', name: 'Our team', stat: '3', unit: 'Group', d: 'The members of Group 3.', sky: 'night', time: 151, steps: [
       { k: 'Chapter I · Our team', h: 'Group 3', b: '', viz: { t: 'hero', big: '3', cap: 'Group · FPT University' }, team: true }
@@ -349,6 +390,7 @@ const PRODUCTS = [
       multi('Q4', 31, 'AI users', 'They want solutions first, <i>comfort second.</i>', [['Ask for advice to solve the problem', 20], ['Retell what upset them', 16], ['Ask for encouragement or comfort', 13], ['Understand their own emotions', 6], ['Practise communication, conflicts', 3]], '<p class="q">Q4 · In what ways do you use AI for emotional support?</p>'),
       multi('Q5', 31, 'AI users', 'Always there. <i>Never judging.</i>', [['Can talk any time', 15], ['No fear of being judged', 15], ['Easier to share hard things', 10], ['Fast responses', 10], ['Another perspective', 8], ['Free or cheap', 5]], '<p class="q">Q5 · Why do you choose AI?</p>', { big: '48.4%', cap: 'always available · no judgement' }),
       multi('Q6', 31, 'AI users', 'Being heard matters <i>more than the advice.</i>', [['Feeling listened to', 14], ['Calmer when stressed', 13], ['Seeing more angles', 13], ['Understanding own emotions', 10], ['Useful advice', 8], ['No clear benefit', 1]], '<p class="q">Q6 · What benefits do you notice?</p>'),
+      multi('Q7', 31, 'AI users', 'What’s missing is <i>a real connection.</i>', [['Lacks the connection of talking to a real person', 20], ['Answers are sometimes too generic', 15], ['Doesn’t fully understand their situation', 13], ['Advice is sometimes inaccurate', 9], ['Privacy concerns', 4], ['No clear limitations', 1]], '<p class="q">Q7 · What limitations have you noticed when using AI chatbots?</p>'),
       single('Q8', 31, 'AI users', '24 of 31 feel better afterwards — <i>mostly “a little”.</i>', [['Much better', 5, WARM], ['A little better', 19, ROSE], ['No clear change', 4, GREY], ['A little worse', 2, BLUE], ['Hard to say', 1, LILAC]],
         '<p class="q">Q8 · After talking to AI about what stresses you, how do you usually feel?</p><p>No one felt “much worse”.</p>', { big: '77.4%', cap: 'feel better afterwards' }),
       single('Q9', 31, 'AI users', 'Not one person thinks AI <i>can replace people.</i>', [['A supplement, not a replacement', 21, ROSE], ['Only for simple situations', 7, WARM], ['Not really helpful', 3, GREY], ['Can replace most human support', 0, BLUE]],
@@ -366,10 +408,10 @@ const PRODUCTS = [
         viz: { t: 'part', v: 31, n: 42, cap: 'used AI for emotional support', color: BLUE } },
       { k: 'Chapter V · Benefits', h: 'Feeling heard, calmer, <i>seeing other angles.</i>', b: '<p>45.2% felt listened to, 41.9% felt calmer and 41.9% saw problems from more angles. 24 of 31 users (77.4%) felt better after talking to AI; only one saw no clear benefit.</p>',
         viz: { t: 'part', v: 24, n: 31, cap: 'felt better after talking to AI', color: WARM } },
-      { k: 'Chapter V · Limitations', h: 'Helpful — <i>but not human.</i>', b: '<p>Nobody thought AI could replace most human support, and 3 users found it not really helpful. Students asked for more natural Vietnamese, better privacy and longer memory. Among non-users, 8 of 11 simply prefer real people.</p>',
+      { k: 'Chapter V · Limitations', h: 'Helpful — <i>but not human.</i>', b: '<p>The biggest gap is human connection: 64.5% of users said AI lacks the feeling of talking to a real person, 48.4% found its answers too generic and 41.9% felt it doesn’t fully understand their situation. Nobody thought AI could replace most human support. Students asked for more natural Vietnamese, better privacy and longer memory. Among non-users, 8 of 11 simply prefer real people.</p>',
         viz: { t: 'hero', big: '0', cap: 'respondents think AI can replace people', rose: true } },
       { k: 'Chapter V · In one line', h: 'AI chatbots are <i>a late-night first listener</i> — a supplement to friends and family, not a substitute.', long: true, b: '', viz: { t: 'rise', fast: true }, sky: 'dawn', time: 335 },
-      { k: 'Chapter V · Limits of this study & appendices', h: 'What this study can’t tell us.', b: '<ul><li>Small sample (42): results describe these respondents, not all FPT students.</li><li>73.8% were in Year 1–2; later years are under-represented.</li><li>Self-reported answers, convenience sampling.</li><li>No measurement of mental health outcomes — by design.</li></ul><p style="margin-top:1.6vh;font-size:13px;color:#a8a2b8">Data notes: some form questions contained sample comments as extra options; all got 0 answers and are excluded. Unlabelled pie slices were derived from totals. Q7 (limitations) results are not included yet. The floating Vietnamese phrases are illustrative, not survey answers.</p>',
+      { k: 'Chapter V · Limits of this study & appendices', h: 'What this study can’t tell us.', b: '<ul><li>Small sample (42): results describe these respondents, not all FPT students.</li><li>73.8% were in Year 1–2; later years are under-represented.</li><li>Self-reported answers, convenience sampling.</li><li>No measurement of mental health outcomes — by design.</li></ul><p style="margin-top:1.6vh;font-size:13px;color:#a8a2b8">Data notes: some form questions contained sample comments as extra options; all got 0 answers and are excluded. Unlabelled pie slices were derived from totals. The floating Vietnamese phrases are illustrative, not survey answers.</p>',
         viz: { t: 'rise', dim: .4 }, sky: 'dawn', time: 340 }
     ]},
     { id: 'products', name: 'Final products', stat: '05:48', unit: 'dawn · end credits', d: 'What Group 3 produced — and the closing credits.', sky: 'dawn', time: 348, steps: [
@@ -419,7 +461,7 @@ const PRODUCTS = [
   let quiet = null, chartStep = false;
   const setQuiet = () => {
     if (mode === 'title') quiet = { x: W * .1, y: H * .26, w: W * .8, h: H * .5 };
-    else if (mode === 'hub' || mode === 'clear') quiet = { x: 0, y: H * .12, w: W, h: H * .76 };
+    else if (mode === 'hub' || mode === 'sect' || mode === 'clear') quiet = { x: 0, y: H * .12, w: W, h: H * .76 };
     else if (mode === 'stage') quiet = chartStep ? { x: 0, y: 0, w: W, h: H } : (W > 820 ? { x: 0, y: 0, w: W * .46, h: H } : { x: 0, y: 0, w: W, h: H * .52 });
     else quiet = null;
   };
@@ -523,15 +565,22 @@ const PRODUCTS = [
         + `<div class="bt"><i style="--w:${(v / n * 100).toFixed(2)}%;--c:${c};transition-delay:${.35 + i * .09}s"></i></div></div>`;
     }).join('') + '</div>';
   };
-  const vizHTML = viz => {
-    if (viz.t === 'hero') return heroHTML(viz.big, viz.cap, viz.rose);
-    if (viz.t === 'part') return heroHTML(`${viz.v} / ${viz.n}`, viz.cap) + beamsHTML([[`${viz.v} of ${viz.n}`, viz.v, viz.color]], viz.n);
+  const heroOf = viz => {
+    if (viz.t === 'hero') return viz;
+    if (viz.t === 'part') return { big: `${viz.v} / ${viz.n}`, cap: viz.cap };
     if (viz.t === 'beams') {
       const top = viz.rows.reduce((a, r) => r[1] > a[1] ? r : a, viz.rows[0]);
-      const h = viz.hero || { big: pct(top[1], viz.n), cap: top[0] };
-      return heroHTML(h.big, h.cap, h.rose) + beamsHTML(viz.rows, viz.n);
+      return viz.hero || { big: pct(top[1], viz.n), cap: top[0] };
     }
-    return '';
+    return null;
+  };
+  const vizHTML = viz => {
+    const h = heroOf(viz);
+    if (!h) return '';
+    const head = heroHTML(h.big, h.cap, h.rose);
+    if (viz.t === 'part') return head + beamsHTML([[`${viz.v} of ${viz.n}`, viz.v, viz.color]], viz.n);
+    if (viz.t === 'beams') return head + beamsHTML(viz.rows, viz.n);
+    return head;
   };
 
   /* ---------- night clock & sky ---------- */
@@ -543,12 +592,14 @@ const PRODUCTS = [
   /* ---------- screens ---------- */
   let mode = 'intro', sel = 0, chi = 0, st = 0, busy = false, csel = 0, copts = [];
   const seen = new Set();
-  const show = id => ['title', 'hub', 'stage', 'clear'].forEach(s => $('#' + s).classList.toggle('on', s === id));
+  const show = id => ['title', 'hub', 'sect', 'stage', 'clear'].forEach(s => $('#' + s).classList.toggle('on', s === id));
   const KEYS = {
     title: '<span><kbd>Enter</kbd>Start</span>',
     hub: '<span><kbd>↑</kbd><kbd>↓</kbd>Select</span><span><kbd>Enter</kbd>Play</span>',
+    sect: '<span><kbd>↑</kbd><kbd>↓</kbd>Select</span><span><kbd>Enter</kbd>Play</span><span><kbd>Esc</kbd>Chapters</span>',
     clear: '<span><kbd>↑</kbd><kbd>↓</kbd>Select</span><span><kbd>Enter</kbd>Continue</span>',
-    stage: '<span><kbd>←</kbd><kbd>→</kbd>Step</span><span><kbd>Esc</kbd>Menu</span>'
+    stage: '<span><kbd>→</kbd>Next</span><span><kbd>Esc</kbd>Back to list</span>',
+    solo: '<span><kbd>→</kbd>Continue</span><span><kbd>Esc</kbd>Chapters</span>'
   };
   const setMode = m => { mode = m; $('#keys').innerHTML = KEYS[m] || ''; setQuiet(); };
   const wipe = fn => {
@@ -575,7 +626,7 @@ const PRODUCTS = [
     const pv = $('#prev'); pv.classList.remove('swap'); void pv.offsetWidth; pv.classList.add('swap');
   };
   const toHub = () => { setMode('hub'); show('hub'); $('#where').textContent = 'Chapter select'; setThoughts(1); select(sel); };
-  const goHub = i => { if (i === 0) wipe(toTitle); else wipe(() => enter(i - 1, 0)); };
+  const goHub = i => { if (i === 0) wipe(toTitle); else wipe(() => openChapter(i - 1)); };
   items.forEach((b, i) => { b.addEventListener('mouseenter', () => i !== sel && select(i)); b.addEventListener('click', () => goHub(i)); });
 
   /* chapter clear */
@@ -587,13 +638,75 @@ const PRODUCTS = [
     $('#clProg').textContent = seen.size;
     copts = last
       ? [{ label: 'Back to chapter select', go: () => { sel = 0; wipe(toHub); } }, { label: 'Back to title', go: () => wipe(toTitle) }]
-      : [{ label: `Next · ${CH[chi + 1].name}`, go: () => wipe(() => enter(chi + 1, 0)) }, { label: 'Back to chapter select', go: () => { sel = chi + 1; wipe(toHub); } }];
+      : [{ label: `Next · ${CH[chi + 1].name}`, go: () => wipe(() => openChapter(chi + 1)) }, { label: 'Back to chapter select', go: () => { sel = chi + 1; wipe(toHub); } }];
     $('#clOpts').innerHTML = copts.map((o, i) => `<li style="animation-delay:${.5 + i * .1}s"><button data-i="${i}">${esc(o.label)}</button></li>`).join('');
     $$('#clOpts button').forEach((b, i) => { b.addEventListener('mouseenter', () => cselect(i)); b.addEventListener('click', () => copts[i].go()); });
     cselect(0);
     setMode('clear'); show('clear'); $('#where').textContent = 'Chapter clear';
     setThoughts(1, 2.2);
   };
+
+  /* chapter section select */
+  const SX = CH.map(c => {
+    const list = SECT[c.id] || []; let k = 0;
+    list.forEach(it => { if (!it.locked) it.step = k++; });
+    if (list.length && k !== c.steps.length) console.warn('SECT does not match steps for', c.id);
+    return list;
+  });
+  const hasSect = i => SX[i].length > 0;
+  const seenStep = new Set(), cleared = new Set(), key = (i, s) => i + ':' + s;
+  const playable = i => SX[i].filter(it => !it.locked);
+  const firstUnseen = i => { const k = SX[i].findIndex(it => !it.locked && !seenStep.has(key(i, it.step))); return k < 0 ? 0 : k; };
+  const curIdx = () => SX[chi].findIndex(it => !it.locked && it.step === st);
+  let xsel = 0;
+  const sxBtns = () => $$('#slist button');
+  const markChapter = i => {
+    if (!seen.has(i)) { seen.add(i); items[i + 1].parentElement.classList.add('seen'); $('#explored').textContent = seen.size; }
+    try { history.replaceState(null, '', '#' + CH[i].id); } catch (e) { }
+  };
+  const xselect = k => {
+    const L = SX[chi]; xsel = (k + L.length) % L.length;
+    const bs = sxBtns(); bs.forEach((b, j) => b.classList.toggle('sel', j === xsel));
+    const ul = $('#slist'), li = bs[xsel].parentElement;
+    if (ul.scrollHeight > ul.clientHeight) {
+      if (li.offsetTop < ul.scrollTop + 30) ul.scrollTop = li.offsetTop - 40;
+      else if (li.offsetTop + li.offsetHeight > ul.scrollTop + ul.clientHeight - 30) ul.scrollTop = li.offsetTop + li.offsetHeight - ul.clientHeight + 40;
+    }
+    const c = CH[chi], it = L[xsel], stat = $('#sstat');
+    stat.className = 'stat';
+    if (it.locked) {
+      $('#stime').textContent = hhmm(c.time); stat.textContent = '?'; $('#sunit').textContent = 'Results coming soon'; $('#sdesc').textContent = `${it.code} results have not been added yet.`;
+    } else {
+      const s = c.steps[it.step], h = heroOf(s.viz);
+      $('#stime').textContent = hhmm(s.time || c.time);
+      if (h) { stat.textContent = h.big; stat.classList.toggle('rose', !!h.rose); $('#sunit').textContent = h.cap; $('#sdesc').innerHTML = s.h; }
+      else { stat.classList.add('txt'); stat.innerHTML = s.h; $('#sunit').textContent = ''; $('#sdesc').textContent = ''; }
+    }
+    const pv = $('#sprev'); pv.classList.remove('swap'); void pv.offsetWidth; pv.classList.add('swap');
+  };
+  const toSect = (i, k) => {
+    chi = i; setMode('sect'); show('sect'); markChapter(i);
+    $('#where').textContent = CH[i].name; setSky(CH[i].sky); setTime(CH[i].time); setThoughts(.6);
+    $('#sxK').textContent = `Chapter ${romans[i]} · ${CH[i].name}`;
+    let html = '';
+    SX[i].forEach((it, j) => {
+      if (it.group) html += `<li class="grp">${esc(it.group)}</li>`;
+      const done = !it.locked && seenStep.has(key(i, it.step));
+      html += `<li class="${done ? 'seen' : ''}" style="animation-delay:${.04 + j * .03}s"><button class="${it.locked ? 'locked' : ''}"><small>${esc(it.code)}</small>${esc(it.label)}<span class="chk">${it.locked ? 'soon' : '✓'}</span></button></li>`;
+    });
+    $('#slist').innerHTML = html; $('#slist').scrollTop = 0; $('#slist').classList.toggle('few', SX[i].length <= 6);
+    sxBtns().forEach((b, j) => { b.addEventListener('mouseenter', () => j !== xsel && xselect(j)); b.addEventListener('click', () => { xselect(j); playSect(); }); });
+    $('#sxDone').textContent = playable(i).filter(it => seenStep.has(key(i, it.step))).length;
+    $('#sxTot').textContent = playable(i).length;
+    xselect(k === undefined ? firstUnseen(i) : k);
+  };
+  const playSect = () => {
+    const it = SX[chi][xsel];
+    if (it.locked) { const b = sxBtns()[xsel]; b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); return; }
+    wipe(() => play(chi, it.step));
+  };
+  const openChapter = i => hasSect(i) ? toSect(i) : play(i, 0);
+  const backToList = () => { if (hasSect(chi)) wipe(() => toSect(chi, curIdx())); else { sel = chi + 1; wipe(toHub); } };
 
   /* stage */
   const renderStep = () => {
@@ -625,30 +738,31 @@ const PRODUCTS = [
       panel.classList.remove('out'); V.classList.remove('out');
       requestAnimationFrame(() => requestAnimationFrame(() => { V.classList.add('go'); V.querySelectorAll('.num').forEach(countUp); }));
     }, 320);
-    $('#dots').innerHTML = c.steps.map((_, i) => `<i class="${i === st ? 'on' : i < st ? 'done' : ''}"></i>`).join('');
-    $('#count').textContent = `${st + 1} / ${c.steps.length}`;
-    $('#prevBtn').disabled = chi === 0 && st === 0;
+    $('#dots').innerHTML = c.steps.length > 1 ? c.steps.map((_, i) => `<i class="${i === st ? 'on' : seenStep.has(key(chi, i)) ? 'done' : ''}"></i>`).join('') : '';
+    const it = SX[chi][curIdx()];
+    $('#count').textContent = it ? `${it.code} · ${st + 1} / ${c.steps.length}` : '';
   };
-  const enter = (i, step) => {
+  const play = (i, step) => {
     chi = i; st = step; setMode('stage'); show('stage');
+    if (!hasSect(i)) $('#keys').innerHTML = KEYS.solo;
     $('#where').textContent = CH[i].name;
-    if (!seen.has(i)) { seen.add(i); items[i + 1].parentElement.classList.add('seen'); $('#explored').textContent = seen.size; }
-    try { history.replaceState(null, '', '#' + CH[i].id); } catch (e) { }
+    markChapter(i); seenStep.add(key(i, step));
     renderStep();
   };
+  // finishing a section: back to the list with the next one picked; once every section is seen, Chapter clear
   const next = () => {
     if (busy) return;
-    if (st < CH[chi].steps.length - 1) { st++; renderStep(); }
-    else wipe(toClear);
+    if (!hasSect(chi)) { cleared.add(chi); wipe(toClear); return; }
+    if (!cleared.has(chi) && playable(chi).every(it => seenStep.has(key(chi, it.step)))) { cleared.add(chi); wipe(toClear); return; }
+    const L = SX[chi]; let k = curIdx();
+    do k++; while (k < L.length && L[k].locked);
+    if (k >= L.length) k = firstUnseen(chi);
+    wipe(() => toSect(chi, k));
   };
-  const prev = () => {
-    if (busy) return;
-    if (st > 0) { st--; renderStep(); }
-    else if (chi > 0) wipe(() => enter(chi - 1, CH[chi - 1].steps.length - 1));
-  };
+  const prev = () => { if (!busy) backToList(); };
   $('#nextBtn').onclick = next; $('#prevBtn').onclick = prev;
   $('#startBtn').onclick = () => wipe(toHub);
-  $('#menuBtn').onclick = () => { if (mode !== 'intro') { if (mode === 'stage') sel = chi + 1; wipe(toHub); } };
+  $('#menuBtn').onclick = () => { if (mode !== 'intro') { if (mode === 'stage' || mode === 'sect') sel = chi + 1; wipe(toHub); } };
 
   /* ---------- intro ---------- */
   const cards = $$('.intro p'), timers = [];
@@ -657,7 +771,7 @@ const PRODUCTS = [
     if (opened) return; opened = true; timers.forEach(clearTimeout);
     $('#intro').classList.add('gone'); body.classList.add('open');
     const h = location.hash.slice(1), i = CH.findIndex(c => c.id === h);
-    if (i >= 0) { enter(i, 0); } else toTitle();
+    if (i >= 0) { sel = i + 1; openChapter(i); } else toTitle();
   };
   window.__openFilm = openFilm;
   cards.forEach((c, k) => timers.push(setTimeout(() => { cards.forEach(o => o.classList.remove('show')); c.classList.add('show'); }, 300 + k * 2800)));
@@ -671,6 +785,13 @@ const PRODUCTS = [
     if (!opened) { if (['Enter', ' ', 'Escape'].includes(k)) { e.preventDefault(); openFilm(); } return; }
     if (busy) return;
     if (mode === 'title') { if (k === 'Enter' || k === ' ' || k === 'ArrowRight') { e.preventDefault(); wipe(toHub); } return; }
+    if (mode === 'sect') {
+      if (k === 'ArrowDown' || k === 's' || k === 'S') { e.preventDefault(); xselect(xsel + 1); }
+      else if (k === 'ArrowUp' || k === 'w' || k === 'W') { e.preventDefault(); xselect(xsel - 1); }
+      else if (k === 'Enter' || k === ' ' || k === 'ArrowRight') { e.preventDefault(); playSect(); }
+      else if (k === 'Escape' || k === 'm' || k === 'M' || k === 'ArrowLeft' || k === 'Backspace') { e.preventDefault(); sel = chi + 1; wipe(toHub); }
+      return;
+    }
     if (mode === 'hub' || mode === 'clear') {
       const up = k === 'ArrowUp' || k === 'w' || k === 'W', down = k === 'ArrowDown' || k === 's' || k === 'S';
       if (mode === 'hub') {
@@ -687,8 +808,8 @@ const PRODUCTS = [
     }
     if (mode === 'stage') {
       if (['ArrowRight', ' ', 'Enter', 'PageDown', 'ArrowDown'].includes(k)) { e.preventDefault(); next(); }
-      else if (['ArrowLeft', 'PageUp', 'ArrowUp'].includes(k)) { e.preventDefault(); prev(); }
-      else if (k === 'Escape' || k === 'm' || k === 'M') { sel = chi + 1; wipe(toHub); }
+      else if (['ArrowLeft', 'PageUp', 'ArrowUp', 'Escape', 'Backspace'].includes(k)) { e.preventDefault(); prev(); }
+      else if (k === 'm' || k === 'M') { sel = chi + 1; wipe(toHub); }
     }
   });
   let wheelLock = 0;
