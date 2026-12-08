@@ -614,7 +614,7 @@ const PRODUCTS = [
   const toTitle = () => { setMode('title'); show('title'); $('#where').textContent = 'Title'; setSky('night'); setTime(134); setThoughts(1); };
 
   /* hub */
-  const HUB = [{ id: 'home', name: 'Trang chủ', stat: '02:14', unit: 'a.m.', d: 'Back to the title screen.', time: 134 }, ...CH];
+  const HUB = [{ id: 'home', name: 'Home', stat: '02:14', unit: 'a.m.', d: 'Back to the title screen.', time: 134 }, ...CH];
   const romans = ['I', 'II', 'III', 'IV', 'V', 'VI'];
   $('#mlist').innerHTML = HUB.map((c, i) => `<li style="animation-delay:${.05 + i * .06}s"><button data-i="${i}"><small>${i ? 'Ch. ' + romans[i - 1] : 'Home'}</small>${esc(c.name)}<span class="chk">✓ seen</span></button></li>`).join('');
   const items = $$('#mlist button');
