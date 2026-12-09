@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Group 3 — AI Chatbots as a Source of Emotional Support</title>
-<meta name="claude:search" content="A cinematic, anime-film style presentation of a student research project on how university students use AI chatbots for emotional support. A student sits on a rooftop with a glowing phone above a night city, under power lines; glowing late-night confessions drift upward through a starry sky that slowly turns to dawn, while survey results appear as beams of light and large glowing numbers. Key results get their own moments (a stamped zero, a chat that types itself out, a sky that brightens), with optional synthesised sound. Navigated like a game, with a chapter-select menu, per-chapter section select, chapter-clear screens, keyboard controls, letterbox bars and film grain.">
+<meta name="claude:search" content="A cinematic, anime-film style presentation of a student research project on how university students use AI chatbots for emotional support. A student sits on a rooftop with a glowing phone above a night city, under power lines, while a lit train crosses on an elevated line and the layers shift with the mouse for depth; glowing late-night confessions drift upward through a starry sky that slowly turns to dawn, while survey results appear as beams of light and large glowing numbers. Key results get their own moments (a stamped zero, a chat that types itself out, a sky that brightens), with optional synthesised sound. Each chapter opens with an anime-style title card, and the film ends at sunrise as the student puts the phone down and looks up. Navigated like a game, with a chapter-select menu, per-chapter section select, chapter-clear screens, keyboard controls, letterbox bars and film grain.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
 <style>
@@ -122,6 +122,26 @@
   @keyframes swap{from{opacity:0;transform:translateY(12px);filter:blur(6px)}}
 
   /* ---------- chapter clear ---------- */
+  /* chapter title card */
+  .card{position:fixed;inset:0;z-index:46;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4vh;text-align:center;padding:0 8vw;cursor:pointer;
+    background:radial-gradient(ellipse at center,rgba(9,9,24,.95),rgba(2,3,8,.99));opacity:0;visibility:hidden;transition:opacity .9s,visibility 0s .9s}
+  .card.on{opacity:1;visibility:visible;transition:opacity .3s}
+  .card .ck{display:flex;align-items:center;gap:1.6vw;font-size:11px;letter-spacing:.6em;text-transform:uppercase;color:#ff7fa3}
+  .card .ck::before,.card .ck::after{content:'';width:6vw;height:1px;background:rgba(255,217,168,.5)}
+  .card .cn{font-family:var(--serif);font-weight:300;font-size:clamp(38px,6.2vw,104px);line-height:1.05;color:var(--bone);text-shadow:0 0 60px rgba(255,190,200,.35);text-wrap:balance}
+  .card .ct{font-size:12px;letter-spacing:.45em;color:var(--glow);font-variant-numeric:tabular-nums;text-transform:uppercase}
+  .card.on .cn{animation:cardIn 1.7s cubic-bezier(.2,.7,.1,1) both}
+  .card.on .ck,.card.on .ct{animation:swap 1.1s .3s both}
+  @keyframes cardIn{from{opacity:0;letter-spacing:.14em;filter:blur(12px)}}
+  /* ending */
+  #ending{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:17vh 8vw 0}
+  #ending .et{font-size:11px;letter-spacing:.5em;color:var(--glow);text-transform:uppercase}
+  #ending h2{font-family:var(--serif);font-weight:300;font-size:clamp(34px,4.8vw,78px);line-height:1.1;margin:2.6vh 0 2.2vh;color:var(--bone);text-shadow:0 0 40px rgba(60,20,50,.6)}
+  #ending h2 i{color:var(--glow)}
+  #ending p{max-width:560px;font-size:15px;line-height:1.75;color:#f1e6ea;text-shadow:0 0 18px rgba(40,10,30,.8)}
+  #ending button{margin-top:4.5vh;font-size:11px;letter-spacing:.45em;text-transform:uppercase;padding:12px 18px;border:1px solid rgba(255,255,255,.3);border-radius:99px}
+  #ending button:hover{background:rgba(255,255,255,.08)}
+  #ending.on .et{animation:swap 1.4s .6s both}#ending.on h2{animation:cardIn 2.4s 1s both}#ending.on p{animation:swap 1.4s 2.6s both}#ending.on button{animation:swap 1.2s 3.4s both}
   .clear{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12vh 7vw}
   .clear .k{display:flex;align-items:center;gap:1.6vw;font-size:11px;letter-spacing:.5em;color:#ff7fa3;text-transform:uppercase}
   .clear h2{font-family:var(--serif);font-weight:300;font-size:clamp(48px,7vw,116px);line-height:1;margin:2.6vh 0 1.6vh;color:var(--bone);text-shadow:0 0 50px rgba(255,190,200,.4)}
@@ -325,6 +345,17 @@
   <div class="prog">Explored <b id="clProg">0</b> / 6</div>
 </section>
 
+<!-- ENDING -->
+<section class="screen" id="ending">
+  <div class="et" id="eT">05:58 a.m.</div>
+  <h2>The phone goes down. <i>The day begins.</i></h2>
+  <p>AI listened through the night for many of these students — yet not one of them thinks it can replace the people in their lives.</p>
+  <button id="endBtn">Continue</button>
+</section>
+
+<!-- CHAPTER TITLE CARD -->
+<div class="card" id="card" aria-hidden="true"><div class="ck" id="cardK"></div><div class="cn" id="cardN"></div><div class="ct" id="cardT"></div></div>
+
 <!-- STAGE -->
 <section class="screen" id="stage">
   <div id="panel" aria-live="polite"><div class="k" id="sk"></div><h2 id="sh"></h2><div class="b" id="sb"></div></div>
@@ -503,12 +534,17 @@ const PRODUCTS = [
   let city = [], cityBack = [], towers = [];
   const unit = () => Math.max(.6, Math.min(1.15, H / 900));
   const figX = () => W * (W > 820 ? .83 : .72);
+  // parallax: each layer drifts with the mouse by its own depth
+  let mx = 0, my = 0, pxs = 0, pys = 0;
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; } });
+  const shift = d => g.translate(-pxs * d, -pys * d * .5);
+  let pose = 0, poseTarget = 0, lastS = 0, train = null, trainAt = 7, flock = null;
   const buildCity = () => {
     const u = unit(), base = H * .945, fx = figX(), g0 = fx - 120 * u, g1 = fx + 70 * u;
     const open = (x, w) => x < g1 && x + w > g0;
     cityBack = []; city = []; towers = [];
-    for (let x = -20; x < W + 20;) { const w = (40 + Math.random() * 80) * u; cityBack.push({ x, w, h: open(x, w) ? H * (.05 + Math.random() * .03) : H * (.1 + Math.random() * .16) }); x += w * (.8 + Math.random() * .3); }
-    for (let x = -10; x < W + 10;) {
+    for (let x = -50; x < W + 50;) { const w = (40 + Math.random() * 80) * u; cityBack.push({ x, w, h: open(x, w) ? H * (.05 + Math.random() * .03) : H * (.1 + Math.random() * .16) }); x += w * (.8 + Math.random() * .3); }
+    for (let x = -40; x < W + 40;) {
       const w = (26 + Math.random() * 60) * u, op = open(x, w), tall = !op && Math.random() < .13;
       const h = op ? H * (.02 + Math.random() * .025) : H * (tall ? .19 + Math.random() * .09 : .05 + Math.random() * .11);
       const b = { x, w, h, win: [] };
@@ -520,14 +556,44 @@ const PRODUCTS = [
     }
   };
   buildCity();
+  const sunK = () => clamp((.62 - cur.stars) * 2.5, 0, 1);
   const drawCity = s => {
-    const base = H * .945, u = unit();
+    const base = H * .945, u = unit(), dt = Math.min(.1, Math.max(0, s - lastS)); lastS = s;
+    pxs += (mx - pxs) * .04; pys += (my - pys) * .04;
+    pose += (poseTarget - pose) * .012;
     const hz = g.createLinearGradient(0, base - H * .32, 0, base);
     hz.addColorStop(0, rgb(cur.glow, 0)); hz.addColorStop(1, rgb(cur.glow, .16));
     g.fillStyle = hz; g.fillRect(0, base - H * .32, W, H * .32);
+    // the sun comes up behind the city at dawn, and all the way in the ending
+    const sk = Math.max(sunK(), pose);
+    if (sk > .01) {
+      g.save(); shift(2);
+      const sx = W * .56, sy = base - H * (.015 + .05 * sk + .17 * pose), r = Math.max(W, H) * .4;
+      g.globalCompositeOperation = 'lighter';
+      const sg = g.createRadialGradient(sx, sy, 0, sx, sy, r);
+      sg.addColorStop(0, `rgba(255,225,180,${.5 * sk})`); sg.addColorStop(.25, `rgba(255,170,140,${.18 * sk})`); sg.addColorStop(1, 'rgba(255,150,140,0)');
+      g.fillStyle = sg; g.fillRect(0, 0, W, H);
+      g.fillStyle = `rgba(255,244,226,${.95 * sk})`; g.beginPath(); g.arc(sx, sy, H * .045, 0, 6.283); g.fill();
+      g.restore(); g.globalCompositeOperation = 'source-over';
+    }
+    // dawn birds
+    if (!flock && sunK() > .3 && Math.random() < .003) flock = { x: -60, y: H * (.18 + Math.random() * .2), v: W * .045, b: Array.from({ length: 5 + (Math.random() * 4 | 0) }, (_, i) => ({ dx: -i * 16 - Math.random() * 10, dy: (i % 2 ? 1 : -1) * i * 5 + Math.random() * 6, ph: Math.random() * 6 })) };
+    if (flock) {
+      flock.x += flock.v * dt;
+      g.save(); shift(6); g.strokeStyle = rgb(mix(cur.top, BLACK, .4), .75 * Math.max(sunK(), .3)); g.lineWidth = 1.4 * u;
+      for (const b of flock.b) {
+        const x = flock.x + b.dx * u, y = flock.y + b.dy * u + Math.sin(s * .8 + b.ph) * 3, f = Math.sin(s * 9 + b.ph) * 3.5 * u;
+        g.beginPath(); g.moveTo(x - 6 * u, y - f); g.quadraticCurveTo(x - 2 * u, y - 1, x, y); g.quadraticCurveTo(x + 2 * u, y - 1, x + 6 * u, y - f); g.stroke();
+      }
+      g.restore(); if (flock.x > W + 200) flock = null;
+    }
+    g.save(); shift(5);
     g.fillStyle = rgb(mix(cur.mid, cur.low, .35).map(v => v * .55));
     g.beginPath(); for (const b of cityBack) g.rect(b.x, base - b.h, b.w, b.h + H); g.fill();
-    g.fillStyle = rgb(mix(cur.top, BLACK, .3));
+    g.restore();
+    g.save(); shift(10);
+    const dark = rgb(mix(cur.top, BLACK, .3));
+    g.fillStyle = dark;
     g.beginPath(); for (const b of city) g.rect(b.x, base - b.h, b.w, b.h + H); for (const t of towers) g.rect(t.x - u, t.y, 2 * u, 20 * u); g.fill();
     const lit = clamp(cur.stars * .5 - .06, 0, .5), ww = 3 * u, wh = 4 * u;
     g.globalCompositeOperation = 'lighter';
@@ -542,67 +608,93 @@ const PRODUCTS = [
     g.fillStyle = 'rgb(255,70,90)';
     for (const t of towers) { g.globalAlpha = .35 + .5 * Math.max(0, Math.sin(s * 2.2 + t.ph)); g.beginPath(); g.arc(t.x, t.y, 1.8 * u, 0, 6.283); g.fill(); }
     g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+    // elevated railway and a night train
+    const yv = H * .874;
+    g.fillStyle = dark; g.fillRect(-60, yv, W + 120, 3.5 * u);
+    for (let x = -40; x < W + 60; x += 110 * u) g.fillRect(x, yv, 5 * u, H);
+    if (!train && s > trainAt) { const dir = Math.random() < .5 ? 1 : -1, len = 6 * 74 * u; train = { dir, len, x: dir > 0 ? -len - 40 : W + 40, v: W * (.16 + Math.random() * .06) }; }
+    if (train) {
+      train.x += train.dir * train.v * dt;
+      const th = 15 * u, ty = yv - th - 1 * u;
+      g.fillStyle = dark;
+      for (let c = 0; c < 6; c++) g.fillRect(train.x + c * 74 * u, ty, 70 * u, th);
+      g.globalCompositeOperation = 'lighter';
+      g.fillStyle = 'rgb(255,214,160)'; g.globalAlpha = .85;
+      for (let c = 0; c < 6; c++) for (let wx = 6 * u; wx < 64 * u; wx += 9 * u) g.fillRect(train.x + c * 74 * u + wx, ty + 3.5 * u, 6 * u, 5 * u);
+      const hx = train.dir > 0 ? train.x + train.len : train.x, hy = ty + th * .55;
+      const hg = g.createRadialGradient(hx, hy, 0, hx, hy, 60 * u);
+      hg.addColorStop(0, 'rgba(255,240,210,.55)'); hg.addColorStop(1, 'rgba(255,240,210,0)');
+      g.globalAlpha = 1; g.fillStyle = hg; g.beginPath(); g.arc(hx, hy, 60 * u, 0, 6.283); g.fill();
+      g.globalCompositeOperation = 'source-over';
+      if ((train.dir > 0 && train.x > W + 60) || (train.dir < 0 && train.x + train.len < -60)) { train = null; trainAt = s + 16 + Math.random() * 20; }
+    }
+    g.restore();
   };
+  const lp = (a, b) => a + (b - a) * pose;
   const drawFore = s => {
     const u = unit(), dark = rgb(mix(cur.top, BLACK, .55));
+    g.save(); shift(14);
     g.fillStyle = dark; g.strokeStyle = dark; g.lineCap = 'round'; g.lineJoin = 'round';
     // power pole and sagging wires — the late-night anime skyline
-    const px = Math.max(18, W * .045), top = H * .14;
-    g.fillRect(px - 3.5 * u, top, 7 * u, H - top);
+    const px = Math.max(26, W * .045), top = H * .14;
+    g.fillRect(px - 3.5 * u, top, 7 * u, H - top + 40);
     g.fillRect(px - 34 * u, top + 26 * u, 68 * u, 4 * u);
     g.fillRect(px - 24 * u, top + 58 * u, 48 * u, 3.5 * u);
     const ends = [[-34, 26], [34, 26], [-24, 58], [24, 58]];
     g.lineWidth = 1.3;
     ends.forEach(([dx, dy], i) => {
-      const x0 = px + dx * u, y0 = top + dy * u - 6 * u, x1 = W + 40, y1 = H * (.27 + i * .035), sag = H * (.07 + i * .014);
+      const x0 = px + dx * u, y0 = top + dy * u - 6 * u, x1 = W + 60, y1 = H * (.27 + i * .035), sag = H * (.07 + i * .014);
       g.fillRect(x0 - 2 * u, y0, 4 * u, 6 * u);
       g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo((x0 + x1) / 2, Math.max(y0, y1) + sag, x1, y1); g.stroke();
-      g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(x0 / 2, y0 + sag * .25, -10, y0 + sag * .2); g.stroke();
+      g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(x0 / 2, y0 + sag * .25, -50, y0 + sag * .2); g.stroke();
     });
     // rooftop, railing, water tank
-    const wide = W > 820, lx = W * (wide ? .64 : .46), ly = H * .885;
-    g.fillRect(lx, ly, W - lx, H - ly);
-    g.fillRect(lx - 6 * u, ly - 4 * u, W - lx + 6 * u, 5 * u);
+    const wide = W > 820, lx = W * (wide ? .64 : .46), ly = H * .885, R = W + 50;
+    g.fillRect(lx, ly, R - lx, H - ly + 40);
+    g.fillRect(lx - 6 * u, ly - 4 * u, R - lx + 6 * u, 5 * u);
     const ry = ly - 34 * u, rx = lx + 30 * u;
-    g.lineWidth = 2 * u; g.beginPath(); g.moveTo(rx, ry); g.lineTo(W, ry); g.moveTo(rx, ry + 15 * u); g.lineTo(W, ry + 15 * u); g.stroke();
-    for (let x = rx; x < W; x += 24 * u) g.fillRect(x - u, ry, 2 * u, 34 * u);
+    g.lineWidth = 2 * u; g.beginPath(); g.moveTo(rx, ry); g.lineTo(R, ry); g.moveTo(rx, ry + 15 * u); g.lineTo(R, ry + 15 * u); g.stroke();
+    for (let x = rx; x < R; x += 24 * u) g.fillRect(x - u, ry, 2 * u, 34 * u);
     const tx = W - 64 * u;
     g.fillRect(tx, ly - 96 * u, 50 * u, 58 * u); g.fillRect(tx + 6 * u, ly - 40 * u, 4 * u, 40 * u); g.fillRect(tx + 40 * u, ly - 40 * u, 4 * u, 40 * u);
     g.beginPath(); g.ellipse(tx + 25 * u, ly - 96 * u, 25 * u, 6 * u, 0, 0, 6.283); g.fill();
-    // the student: sitting on the ledge, knees up, looking at a phone
-    const k = 1.12 * u, fy = ly - 4 * u, br = Math.sin(s * 1.3) * .8;
+    // the student: knees up on the ledge, looking at a phone — and in the ending, phone down, looking up at the sunrise
+    const k = 1.12 * u, fy = ly - 4 * u, br = Math.sin(s * 1.3) * .8 * (1 - pose * .5);
     const figure = (col, ox, oy) => {
-    const fx = figX() + ox;
-    const Q = (x, y) => [fx + x * k, fy + oy + (y + (y < -40 ? br : 0)) * k];
-    const limb = (pts, w) => { g.lineWidth = w * k; g.beginPath(); g.moveTo(...Q(...pts[0])); for (let i = 1; i < pts.length; i++) g.lineTo(...Q(...pts[i])); g.stroke(); };
-    g.fillStyle = col; g.strokeStyle = col;
-    g.beginPath(); g.moveTo(...Q(9, 0));
-    g.bezierCurveTo(...Q(16, -22), ...Q(14, -50), ...Q(3, -66)); g.lineTo(...Q(-9, -63));
-    g.bezierCurveTo(...Q(-14, -44), ...Q(-12, -16), ...Q(-10, 0)); g.closePath(); g.fill();
-    g.beginPath(); g.arc(...Q(-5, -76), 10.5 * k, 0, 6.283); g.fill();
-    g.beginPath(); g.ellipse(...Q(-1, -79), 12.5 * k, 10.5 * k, -.35, 0, 6.283); g.fill();
-    g.beginPath(); g.moveTo(...Q(6, -82)); g.quadraticCurveTo(...Q(15, -70), ...Q(10, -60)); g.lineTo(...Q(4, -66)); g.fill();
-    limb([[2, -3], [-30, -35], [-40, -1]], 13);
-    limb([[-40, -1], [-48, -1]], 7);
-    limb([[-1, -58], [-23, -41], [-27, -56]], 7.5);
-    return Q;
+      const fx = figX() + ox;
+      const Q = (x, y) => [fx + x * k, fy + oy + (y + (y < -40 ? br : 0)) * k];
+      const limb = (pts, w) => { g.lineWidth = w * k; g.beginPath(); g.moveTo(...Q(...pts[0])); for (let i = 1; i < pts.length; i++) g.lineTo(...Q(...pts[i])); g.stroke(); };
+      g.fillStyle = col; g.strokeStyle = col;
+      g.beginPath(); g.moveTo(...Q(9, 0));
+      g.bezierCurveTo(...Q(16, -22), ...Q(lp(14, 12), -50), ...Q(lp(3, 1), -66)); g.lineTo(...Q(lp(-9, -10), lp(-63, -65)));
+      g.bezierCurveTo(...Q(-14, -44), ...Q(-12, -16), ...Q(-10, 0)); g.closePath(); g.fill();
+      const hx = lp(-5, -2), hy = lp(-76, -78.5);
+      g.beginPath(); g.arc(...Q(hx, hy), 10.5 * k, 0, 6.283); g.fill();
+      g.beginPath(); g.ellipse(...Q(hx + 4, hy - 3), 12.5 * k, 10.5 * k, lp(-.35, -1.05), 0, 6.283); g.fill();
+      g.beginPath(); g.moveTo(...Q(hx + 11, hy - 6)); g.quadraticCurveTo(...Q(hx + 20, hy + 6), ...Q(hx + 15, hy + 16)); g.lineTo(...Q(hx + 9, hy + 10)); g.fill();
+      limb([[2, -3], [-30, -35], [-40, -1]], 13);
+      limb([[-40, -1], [-48, -1]], 7);
+      limb([[-1, -58], [lp(-23, -20), lp(-41, -40)], [lp(-27, -31), lp(-56, -33)]], 7.5);
+      return Q;
     };
-    figure(rgb(mix(cur.glow, [255, 255, 255], .2), .5), 1.8 * u, -1.4 * u);
+    figure(rgb(mix(cur.glow, [255, 255, 255], .2), .5 + .3 * pose), 1.8 * u, -1.4 * u);
     const Q = figure(dark, 0, 0);
-    // phone light (cool blue = AI), dimmer once the sun is up
-    const pl = .3 + .7 * cur.stars, [phx, phy] = Q(-30, -59);
+    // phone light (cool blue = AI): dims at dawn, goes dark when the phone is put down
+    const pl = (.3 + .7 * cur.stars) * (1 - pose * .92), [phx, phy] = Q(lp(-30, -33), lp(-59, -34));
     g.globalCompositeOperation = 'lighter';
     const pg = g.createRadialGradient(phx, phy, 0, phx, phy, 50 * k);
     pg.addColorStop(0, `rgba(150,190,255,${.45 * pl})`); pg.addColorStop(1, 'rgba(150,190,255,0)');
     g.fillStyle = pg; g.beginPath(); g.arc(phx, phy, 50 * k, 0, 6.283); g.fill();
-    g.save(); g.translate(phx, phy); g.rotate(-.55); g.fillStyle = `rgba(215,230,255,${.95 * pl})`; g.fillRect(-2.6 * k, -4.5 * k, 5.2 * k, 9 * k); g.restore();
+    g.save(); g.translate(phx, phy); g.rotate(lp(-.55, -1.45)); g.fillStyle = `rgba(215,230,255,${.95 * pl})`; g.fillRect(-2.6 * k, -4.5 * k, 5.2 * k, 9 * k); g.restore();
     g.globalCompositeOperation = 'source-over';
+    g.restore();
   };
 
   /* quiet zone: where text or results sit, the thoughts fade so everything stays readable */
   let quiet = null, chartStep = false;
   const setQuiet = () => {
     if (mode === 'title') quiet = { x: W * .1, y: H * .26, w: W * .8, h: H * .5 };
+    else if (mode === 'ending') quiet = { x: W * .12, y: H * .12, w: W * .76, h: H * .5 };
     else if (mode === 'hub' || mode === 'sect' || mode === 'clear') quiet = { x: 0, y: H * .12, w: W, h: H * .76 };
     else if (mode === 'stage') quiet = chartStep ? { x: 0, y: 0, w: W, h: H } : (W > 820 ? { x: 0, y: 0, w: W * .46, h: H } : { x: 0, y: 0, w: W, h: H * .52 });
     else quiet = null;
@@ -678,7 +770,8 @@ const PRODUCTS = [
       if (al < .01) continue;
       const k = .3 + p.z * .44, img = (p.z < .22 || p.z > .86) ? w.b : w.c;
       g.globalAlpha = al;
-      g.drawImage(img, p.x - w.c.width * k / 2, p.y - w.c.height * k / 2, w.c.width * k, w.c.height * k);
+      const ox = -pxs * (4 + p.z * 18), oy = -pys * (2 + p.z * 9);
+      g.drawImage(img, p.x + ox - w.c.width * k / 2, p.y + oy - w.c.height * k / 2, w.c.width * k, w.c.height * k);
     }
     g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
     drawFore(s);
@@ -776,7 +869,8 @@ const PRODUCTS = [
     stamp: () => { tone(150, 38, .6, 'sine', .55); noise(.2, 1200, 180, .2); },
     chime: () => [523.25, 659.25, 783.99, 987.77, 1318.5].forEach((f, i) => tone(f, 0, 1.8, 'triangle', .07, i * .12)),
     blip: () => tone(1900, 1600, .05, 'sine', .03),
-    pop: () => tone(620, 980, .1, 'sine', .08)
+    pop: () => tone(620, 980, .1, 'sine', .08),
+    card: () => { tone(220, 0, 1.6, 'triangle', .09); tone(329.63, 0, 1.6, 'triangle', .06, .12); tone(493.88, 0, 1.8, 'sine', .04, .24); }
   };
   const sfx = n => { try { if (soundOn && AC && AC.state === 'running') SFX[n](); } catch (e) { } };
   const setSound = on => {
@@ -801,16 +895,17 @@ const PRODUCTS = [
   /* ---------- screens ---------- */
   let mode = 'intro', sel = 0, chi = 0, st = 0, busy = false, csel = 0, copts = [];
   const seen = new Set();
-  const show = id => ['title', 'hub', 'sect', 'stage', 'clear'].forEach(s => $('#' + s).classList.toggle('on', s === id));
+  const show = id => ['title', 'hub', 'sect', 'stage', 'clear', 'ending'].forEach(s => $('#' + s).classList.toggle('on', s === id));
   const KEYS = {
     title: '<span><kbd>Enter</kbd>Start</span>',
     hub: '<span><kbd>↑</kbd><kbd>↓</kbd>Select</span><span><kbd>Enter</kbd>Play</span>',
     sect: '<span><kbd>↑</kbd><kbd>↓</kbd>Select</span><span><kbd>Enter</kbd>Play</span><span><kbd>Esc</kbd>Chapters</span>',
     clear: '<span><kbd>↑</kbd><kbd>↓</kbd>Select</span><span><kbd>Enter</kbd>Continue</span>',
     stage: '<span><kbd>→</kbd>Next</span><span><kbd>Esc</kbd>Back to list</span>',
-    solo: '<span><kbd>→</kbd>Continue</span><span><kbd>Esc</kbd>Chapters</span>'
+    solo: '<span><kbd>→</kbd>Continue</span><span><kbd>Esc</kbd>Chapters</span>',
+    ending: '<span><kbd>Enter</kbd>Continue</span><span><kbd>Esc</kbd>Chapters</span>'
   };
-  const setMode = m => { mode = m; $('#keys').innerHTML = KEYS[m] || ''; body.classList.remove('bloom'); momentTok++; setQuiet(); };
+  const setMode = m => { mode = m; $('#keys').innerHTML = KEYS[m] || ''; body.classList.remove('bloom'); momentTok++; if (m !== 'ending' && m !== 'clear') poseTarget = 0; setQuiet(); };
   let momentTok = 0;
   const wipe = fn => {
     if (busy) return; busy = true; body.classList.add('shut'); sfx('whoosh');
@@ -916,7 +1011,24 @@ const PRODUCTS = [
     if (it.locked) { const b = sxBtns()[xsel]; b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); return; }
     wipe(() => play(chi, it.step));
   };
-  const openChapter = i => hasSect(i) ? toSect(i) : play(i, 0);
+  // anime-style title card each time a chapter is opened from the menu
+  let cardT = 0;
+  const hideCard = () => { clearTimeout(cardT); $('#card').classList.remove('on'); };
+  const showCard = i => {
+    const c = CH[i];
+    $('#cardK').textContent = `Chapter ${romans[i]}`; $('#cardN').textContent = c.name; $('#cardT').textContent = hhmm(c.time) + ' a.m.';
+    $('#card').classList.add('on'); sfx('card');
+    clearTimeout(cardT); cardT = setTimeout(hideCard, 2300);
+  };
+  $('#card').addEventListener('click', hideCard);
+  const openChapter = i => { showCard(i); if (hasSect(i)) toSect(i); else play(i, 0); };
+  // ending: after the last chapter the sun is up, the phone goes down
+  const showEnding = () => {
+    setMode('ending'); show('ending'); poseTarget = 1;
+    $('#where').textContent = 'Morning'; setSky('dawn'); setTime(358); setThoughts(.2, .55);
+  };
+  const leaveEnding = () => { cleared.add(chi); wipe(toClear); };
+  $('#endBtn').onclick = leaveEnding;
   const backToList = () => { if (hasSect(chi)) wipe(() => toSect(chi, curIdx())); else { sel = chi + 1; wipe(toHub); } };
 
   /* stage */
@@ -979,6 +1091,7 @@ const PRODUCTS = [
   // finishing a section: back to the list with the next one picked; once every section is seen, Chapter clear
   const next = () => {
     if (busy) return;
+    if (CH[chi].id === 'products') { wipe(showEnding); return; }
     if (!hasSect(chi)) { cleared.add(chi); wipe(toClear); return; }
     if (!cleared.has(chi) && playable(chi).every(it => seenStep.has(key(chi, it.step)))) { cleared.add(chi); wipe(toClear); return; }
     const L = SX[chi]; let k = curIdx();
@@ -1011,6 +1124,12 @@ const PRODUCTS = [
     const k = e.key;
     if (!opened) { if (['Enter', ' ', 'Escape'].includes(k)) { e.preventDefault(); openFilm(); } return; }
     if (busy) return;
+    if ($('#card').classList.contains('on')) { e.preventDefault(); hideCard(); return; }
+    if (mode === 'ending') {
+      if (k === 'Enter' || k === ' ' || k === 'ArrowRight') { e.preventDefault(); leaveEnding(); }
+      else if (k === 'Escape' || k === 'm' || k === 'M') { sel = chi + 1; wipe(toHub); }
+      return;
+    }
     if (mode === 'title') { if (k === 'Enter' || k === ' ' || k === 'ArrowRight') { e.preventDefault(); wipe(toHub); } return; }
     if (mode === 'sect') {
       if (k === 'ArrowDown' || k === 's' || k === 'S') { e.preventDefault(); xselect(xsel + 1); }
