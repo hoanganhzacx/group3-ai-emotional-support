@@ -170,16 +170,9 @@
   #panel .b ul{list-style:none;margin-top:1vh}
   #panel .b li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
   #panel .b li b{font-weight:400;color:var(--glow);margin-right:10px;font-size:12px}
-  #panel .b .qlist li{padding:0}
-  .qlist button{display:flex;align-items:baseline;width:100%;text-align:left;padding:7px 8px 7px 0;font-size:14px;color:#d0cadc;position:relative;transition:color .25s,padding .3s}
-  .qlist button::after{content:'›';margin-left:auto;color:var(--dim);opacity:0;transition:opacity .25s}
-  .qlist button:hover{color:var(--bone);padding-left:6px}.qlist button:hover::after{opacity:1}
-  .qlist button.on{color:var(--bone);padding-left:10px}
-  .qlist button.on::before{content:'';position:absolute;left:0;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:#ff7fa3;box-shadow:0 0 8px #ff7fa3}
-  .qlist button.on b{color:#ff7fa3}.qlist button.on::after{content:'×';opacity:1}
-  .qhint{margin-top:1.4vh;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
-  #viz .vq{font-size:12px;line-height:1.6;color:#b9b2c8;margin-bottom:1.6vh;max-width:520px}
-  #viz .vq b{font-weight:400;color:#ff7fa3;letter-spacing:.15em;margin-right:8px}
+  #panel .b .qs li{display:flex;gap:12px;align-items:baseline;padding:7px 0;font-size:13.5px;line-height:1.5;color:#e4dfea}
+  #panel .b .qs li b{flex:0 0 2.6em;margin:0}
+  #panel .b .qs li i{display:block;font-style:normal;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#a8a2b8;margin-bottom:2px}
   #panel .b li.out{color:#8a8598}
   #panel .b blockquote{font-family:var(--serif);font-style:italic;font-weight:300;font-size:17px;color:#e3e8f6;border-left:2px solid var(--ai);padding:6px 0 6px 14px;margin-top:1.2vh}
   #panel .b blockquote span{display:block;font-family:var(--sans);font-style:normal;font-size:12px;color:#a8a2b8;margin-top:3px}
@@ -264,12 +257,9 @@
     #panel.out{transform:translateY(14px)}
     #panel h2{font-size:24px;margin:1.4vh 0}#panel h2.long{font-size:19px}
     #panel .b{font-size:13.5px}
-    #panel.tight .b>:not(.qlist){display:none}
-    #panel .qlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}#panel .b .qlist li{border:0}
-    .qlist button{width:auto;padding:5px 10px!important;border:1px solid rgba(255,255,255,.22);border-radius:99px;font-size:0}
-    .qlist button b{font-size:12px!important;margin:0!important}.qlist button::after,.qlist button.on::before{display:none}
-    .qlist button.on{border-color:#ff7fa3;background:rgba(224,69,123,.25)}
-    .qhint{display:none}
+    #panel.tight .b{display:none}
+    #stage.qsteps #viz{display:none}
+    #panel .b .qs li{font-size:12.5px;padding:5px 0}
     #dots{display:none}
     #title .pre{white-space:nowrap;letter-spacing:.22em}
     .brand,#where{white-space:nowrap}#where{overflow:hidden;text-overflow:ellipsis;max-width:46vw;font-size:9px;letter-spacing:.18em}
@@ -430,11 +420,11 @@ const PRODUCTS = [
   const S = (code, label, group) => ({ code, label, group });
   const SECT = {
     issue: [S('01', 'The issue'), S('02', 'Research question'), S('03', 'Narrowing the focus')],
-    methods: [S('01', 'The survey'), S('02', 'Branching at Q2'), S('03', 'Path A · AI users'), S('04', 'Path B · non-users')],
-    findings: [S('Q1', 'Year of study', 'Everyone'), S('Q2', 'How often they use AI'),
-      S('Q3', 'When they turn to AI', 'AI users · 31'), S('Q4', 'What they ask AI for'), S('Q5', 'Why they choose AI'), S('Q6', 'Benefits they notice'),
+    methods: [S('01', 'Overview', 'Survey'), S('02', 'Branching at Q2'), S('03', 'Questions · AI users'), S('04', 'Questions · non-users'), S('05', 'Overview', 'Interview'), S('06', 'Interview questions')],
+    findings: [S('Q1', 'Year of study', 'Survey · Everyone'), S('Q2', 'How often they use AI'),
+      S('Q3', 'When they turn to AI', 'Survey · AI users · 31'), S('Q4', 'What they ask AI for'), S('Q5', 'Why they choose AI'), S('Q6', 'Benefits they notice'),
       S('Q7', 'Limitations they notice'), S('Q8', 'How they feel afterwards'), S('Q9', 'AI vs. friends & family'), S('Q10', 'What AI should improve'),
-      S('N1', 'Why not AI', 'Non-users · 11'), S('N2', 'Where they turn instead'), S('N3', 'How they reach support'), S('N4', 'How helpful it is'), S('N5', 'Would they try AI?')],
+      S('N1', 'Why not AI', 'Survey · Non-users · 11'), S('N2', 'Where they turn instead'), S('N3', 'How they reach support'), S('N4', 'How helpful it is'), S('N5', 'Would they try AI?')],
     conclusion: [S('01', 'How they use it', 'Answer'), S('02', 'Benefits'), S('03', 'Limitations'), S('04', 'In one line'), S('05', 'Limits & data notes', 'Appendices')]
   };
 
@@ -450,14 +440,18 @@ const PRODUCTS = [
         b: '<p>Depression, anxiety and dependence need professional assessment — a simple survey can’t measure them. We kept the idea and narrowed it to experience and perception.</p><ul><li class="out">✕ Depression &amp; anxiety levels</li><li class="out">✕ Psychological dependence on AI</li><li class="out">✕ Effects on real-life relationships</li><li><b>✓</b>How students use AI for emotional support</li><li><b>✓</b>The benefits and limitations they perceive</li><li><b>✓</b>What non-users rely on instead</li></ul>',
         viz: { t: 'rise', dim: .45 } }
     ]},
-    { id: 'methods', name: 'Research methods', stat: '42', unit: 'respondents', d: 'One anonymous survey that splits into two paths at Question 2.', sky: 'deep', time: 200, steps: [
-      { k: 'Chapter III · Research methods', h: '42 students. <i>One anonymous survey.</i>', b: '<p>An online questionnaire in Vietnamese: five parts, about 3–5 minutes, voluntary. No names or emails were collected.</p>', viz: { t: 'hero', big: '42', cap: 'students answered' } },
-      { k: 'Chapter III · Branching at Q2', h: 'Question 2 splits them in two.', b: '<p>Q2 asks how often, in the last three months, they used AI chatbots to vent, share feelings or ask for personal advice — not counting study or coding.</p>',
+    { id: 'methods', name: 'Research methods', stat: '42', unit: 'respondents', d: 'An anonymous survey and a short interview, both branching at Question 2.', sky: 'deep', time: 200, steps: [
+      { k: 'Chapter III · Survey · Overview', h: '42 students. <i>One anonymous survey.</i>', b: '<p>An online questionnaire in Vietnamese: five parts, about 3–5 minutes, voluntary. No names or emails were collected.</p><p style="margin-top:1.6vh;color:#a8a2b8">Part 1 · everyone</p><ul class="qs"><li><b>Q1</b><span>Which year are you in at FPT University?</span></li><li><b>Q2</b><span>In the last 3 months, how often did you use AI chatbots to vent, share feelings or ask for personal advice?</span></li></ul>', viz: { t: 'hero', big: '42', cap: 'students answered' } },
+      { k: 'Chapter III · Survey · Branching at Q2', h: 'Question 2 splits them in two.', b: '<p>Q2 asks how often, in the last three months, they used AI chatbots to vent, share feelings or ask for personal advice — not counting study or coding.</p>',
         viz: { t: 'beams', n: 42, rows: [['Used AI for emotional support → Parts 2–3', 31, BLUE], ['Did not → Part 4', 11, WARM]], hero: { big: '2', cap: 'paths through the survey' } } },
-      { k: 'Chapter III · Parts 2 & 3 · 31 AI users', h: 'The AI users: <i>experience, benefits, limits.</i>', b: '<ul class="qlist"><li><button data-q="Q3"><b>Q3</b>In which situations</button></li><li><button data-q="Q4"><b>Q4</b>In what ways</button></li><li><button data-q="Q5"><b>Q5</b>Why they choose AI</button></li><li><button data-q="Q6"><b>Q6</b>Benefits</button></li><li><button data-q="Q7"><b>Q7</b>Limitations</button></li><li><button data-q="Q8"><b>Q8</b>How they feel afterwards</button></li><li><button data-q="Q9"><b>Q9</b>AI vs. friends and family</button></li><li><button data-q="Q10"><b>Q10</b>What AI should improve</button></li></ul><p class="qhint">Click a question to see its results here.</p>',
+      { k: 'Chapter III · Survey · Parts 2 & 3 · 31 AI users', h: 'Questions for <i>the AI users.</i>', qs: 1, b: '<ul class="qs"><li><b>Q3</b><span>In which situations do you turn to AI?</span></li><li><b>Q4</b><span>In what ways do you use AI for emotional support?</span></li><li><b>Q5</b><span>Why do you choose AI?</span></li><li><b>Q6</b><span>What benefits do you notice?</span></li><li><b>Q7</b><span>What limitations have you noticed when using AI chatbots?</span></li><li><b>Q8</b><span>After talking to AI about what stresses you, how do you usually feel?</span></li><li><b>Q9</b><span>Compared with support from friends, family or others, what role can AI play?</span></li><li><b>Q10</b><span>What should AI improve to support students better? (optional)</span></li></ul>',
         viz: { t: 'part', v: 31, n: 42, cap: 'AI users → Parts 2 & 3', color: BLUE } },
-      { k: 'Chapter III · Part 4 · 11 non-users', h: 'Everyone else: <i>where they turn instead.</i>', b: '<ul class="qlist"><li><button data-q="N1"><b>N1</b>Why they haven’t used AI for this</button></li><li><button data-q="N2"><b>N2</b>Where they look for support</button></li><li><button data-q="N3"><b>N3</b>How they reach it</button></li><li><button data-q="N4"><b>N4</b>How helpful it is</button></li><li><button data-q="N5"><b>N5</b>Would they consider AI?</button></li></ul><p class="qhint">Click a question to see its results here.</p>',
-        viz: { t: 'part', v: 11, n: 42, cap: 'non-users → Part 4', color: WARM } }
+      { k: 'Chapter III · Survey · Part 4 · 11 non-users', h: 'Questions for <i>everyone else.</i>', qs: 1, b: '<ul class="qs"><li><b>N1</b><span>Why haven’t you used AI for emotional support?</span></li><li><b>N2</b><span>Where do you look for emotional support?</span></li><li><b>N3</b><span>How do you reach that support?</span></li><li><b>N4</b><span>How helpful are the other sources of support you use?</span></li><li><b>N5</b><span>Would you consider AI as a source of emotional support in the future?</span></li></ul>',
+        viz: { t: 'part', v: 11, n: 42, cap: 'non-users → Part 4', color: WARM } },
+      { k: 'Chapter III · Interview · Overview', h: 'Five open questions. <i>In their own words.</i>', b: '<p>Alongside the survey, we interviewed students with a short guide of open questions, asked in Vietnamese. Like the survey, it branches at the second question: one question for students who already talk to AI, another for those who don’t.</p><p>The survey shows <i>how many</i>; the interviews show <i>why</i>.</p>',
+        viz: { t: 'hero', big: '5', cap: 'open questions · branching at question 2' } },
+      { k: 'Chapter III · Interview · Questions', h: 'The interview <i>guide.</i>', qs: 1, b: '<ul class="qs"><li><b>I1</b><span><i>Habits</i>When you’re under pressure from studies or exams, or something sad happens, what’s your first reflex? Have you ever opened ChatGPT or Gemini to confide in it?</span></li><li><b>I2a</b><span><i>If they use AI</i>What about AI makes it easier (or more convenient) to open up than texting friends or calling your family?</span></li><li><b>I2b</b><span><i>If they don’t</i>What makes you hesitant, or distrustful, about telling an AI personal things?</span></li><li><b>I3</b><span><i>A real case · AI users</i>Do you remember a specific time an AI’s reply made you feel much lighter — or, the opposite, when it felt too mechanical and hollow?</span></li><li><b>I4</b><span><i>The line with real people</i>How far can AI go in giving emotional support? Is there anything you would only ever take to a real person, never to AI?</span></li><li><b>I5</b><span><i>Expectations</i>If more and more students use AI to relieve stress, what does AI most need to improve to be truly helpful and safe?</span></li></ul>',
+        viz: { t: 'hero', big: '2', cap: 'branches at question 2 · AI users / non-users' } }
     ]},
     { id: 'findings', name: 'Finding and Interpretation', stat: '77%', unit: 'felt better', d: 'Every survey result, question by question.', sky: 'deep', time: 245, steps: [
       single('Q1', 42, 'respondents', 'Three in four are first- or second-years.', [['Year 1', 12, PEACH], ['Year 2', 19, ROSE], ['Year 3', 4, LILAC], ['Year 4', 3, BLUE], ['Year 5+', 4, GREY]],
@@ -1047,49 +1041,6 @@ const PRODUCTS = [
   const backToList = () => { if (hasSect(chi)) wipe(() => toSect(chi, curIdx())); else { sel = chi + 1; wipe(toHub); } };
 
   /* stage */
-  // start a viz's animations: count-up, beams, and the special moments
-  const playViz = (V, viz, mt) => setTimeout(() => {
-    if (mt !== momentTok) return;
-    const moment = viz.moment;
-    void V.offsetWidth; V.classList.add('go');
-    if (moment !== 'stamp') V.querySelectorAll('.num').forEach(countUp);
-    const later = (ms, fn) => setTimeout(() => { if (mt === momentTok) fn(); }, ms);
-    if (moment === 'stamp') later(720, () => { const st = $('#stage'); st.classList.remove('quake'); void st.offsetWidth; st.classList.add('quake'); flashFx(); sfx('stamp'); });
-    if (moment === 'bloom') later(650, () => { flashFx(); sfx('chime'); });
-    if (viz.t === 'chat') {
-      let t = 700;
-      V.querySelectorAll('.msg').forEach(m => {
-        later(t, () => { m.classList.add('in'); sfx('blip'); });
-        later(t + 1100, () => { m.classList.add('sent'); sfx('pop'); });
-        t += 1650;
-      });
-    }
-  }, 40);
-  // Research methods: clicking a question in Path A / Path B shows its results in place; clicking it again goes back
-  const findStep = q => CH.find(c => c.id === 'findings').steps.find(x => x.k.includes(` ${q} `));
-  const swapViz = (viz, cap) => {
-    const V = $('#viz'), mt = ++momentTok;
-    V.classList.add('out');
-    setTimeout(() => {
-      if (mt !== momentTok) return;
-      V.classList.remove('go');
-      V.innerHTML = (cap ? `<div class="vq">${cap}</div>` : '') + vizHTML(viz);
-      V.classList.remove('out');
-      playViz(V, { ...viz, moment: viz.moment === 'bloom' ? undefined : viz.moment }, mt);
-    }, 260);
-  };
-  $('#sb').addEventListener('click', e => {
-    const btn = e.target.closest('button[data-q]'); if (!btn || mode !== 'stage') return;
-    const was = btn.classList.contains('on');
-    $$('#sb button[data-q]').forEach(x => x.classList.remove('on'));
-    sfx('tick');
-    if (was) { swapViz(CH[chi].steps[st].viz); return; }
-    btn.classList.add('on');
-    const fs = findStep(btn.dataset.q); if (!fs) return;
-    const qt = (fs.b.match(/<p class="q">([^<]*)<\/p>/) || [])[1] || '';
-    const who = fs.k.split(' · ').slice(2).join(' · ');
-    swapViz(fs.viz, `<b>${esc(btn.dataset.q)}</b>${esc(qt.replace(/^[QN]\d+ · /, ''))}<br><span style="color:var(--dim)">${esc(who)}</span>`);
-  });
   const renderStep = () => {
     const c = CH[chi], s = c.steps[st], panel = $('#panel'), V = $('#viz');
     setSky(s.sky || c.sky); setTime(s.time || c.time);
@@ -1117,9 +1068,24 @@ const PRODUCTS = [
       V.classList.remove('go');
       V.innerHTML = vizHTML(s.viz);
       panel.classList.remove('tight');
-      if (innerWidth <= 820 && chartStep && panel.getBoundingClientRect().bottom - 14 > V.getBoundingClientRect().top - 16) panel.classList.add('tight');
+      $('#stage').classList.toggle('qsteps', !!s.qs);
+      if (innerWidth <= 820 && chartStep && !s.qs && panel.getBoundingClientRect().bottom - 14 > V.getBoundingClientRect().top - 16) panel.classList.add('tight');
       panel.classList.remove('out'); V.classList.remove('out');
-      playViz(V, s.viz, mt);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        V.classList.add('go');
+        if (moment !== 'stamp') V.querySelectorAll('.num').forEach(countUp);
+        const later = (ms, fn) => setTimeout(() => { if (mt === momentTok) fn(); }, ms);
+        if (moment === 'stamp') later(720, () => { const st = $('#stage'); st.classList.remove('quake'); void st.offsetWidth; st.classList.add('quake'); flashFx(); sfx('stamp'); });
+        if (moment === 'bloom') later(650, () => { flashFx(); sfx('chime'); });
+        if (s.viz.t === 'chat') {
+          let t = 700;
+          V.querySelectorAll('.msg').forEach(m => {
+            later(t, () => { m.classList.add('in'); sfx('blip'); });
+            later(t + 1100, () => { m.classList.add('sent'); sfx('pop'); });
+            t += 1650;
+          });
+        }
+      }));
     }, 320);
     $('#dots').innerHTML = c.steps.length > 1 ? c.steps.map((_, i) => `<i class="${i === st ? 'on' : seenStep.has(key(chi, i)) ? 'done' : ''}"></i>`).join('') : '';
     const it = SX[chi][curIdx()];
