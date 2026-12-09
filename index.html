@@ -197,13 +197,9 @@
   .hero .cap{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#d6d0e2;margin-top:1.4vh;line-height:1.7}
   .hero+.beams{margin-top:min(5vh,44px)}
   .beams{display:grid;gap:min(2.3vh,20px)}
-  .beam .bl{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:14px;color:#d6d0e2;margin-bottom:8px;text-shadow:0 0 12px rgba(5,6,15,.95)}
-  .beam .bl b{font-weight:400;color:var(--bone);white-space:nowrap;font-variant-numeric:tabular-nums;display:flex;align-items:baseline}
-  .beam .bl b em{font-style:normal;font-size:21px;line-height:1;color:var(--bone)}
-  .beam .bl b .of{font-size:12px;color:#a8a1b8;margin-left:4px}
-  .beam .bl small{font-size:14px;color:var(--glow);margin-left:10px;padding-left:10px;border-left:1px solid rgba(255,255,255,.22);min-width:3.6em;text-align:right}
-  .beam.top .bl b em,.beam.top .bl small{color:#ffe2bd;text-shadow:0 0 14px rgba(255,190,140,.45)}
-  .vnote{margin-top:min(2.6vh,22px);font-size:11.5px;line-height:1.6;letter-spacing:.06em;color:#a8a1b8;text-shadow:0 0 12px rgba(5,6,15,.95)}
+  .beam .bl{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:13px;color:#d6d0e2;margin-bottom:8px;text-shadow:0 0 12px rgba(5,6,15,.95)}
+  .beam .bl b{font-weight:400;color:var(--bone);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .beam .bl small{color:var(--dim);margin-left:6px}
   .bt{position:relative;height:2px;background:rgba(255,255,255,.08);border-radius:2px}
   .bt i{position:absolute;left:0;top:0;height:2px;width:0;border-radius:2px;background:linear-gradient(90deg,transparent,var(--c) 35%,#fff);
     box-shadow:0 0 10px var(--c),0 0 26px var(--c);transition:width 1.4s cubic-bezier(.2,.7,.1,1)}
@@ -279,7 +275,7 @@
     .brand,#where{white-space:nowrap}#where{overflow:hidden;text-overflow:ellipsis;max-width:46vw;font-size:9px;letter-spacing:.18em}
     #viz{left:6vw;right:6vw;top:auto;bottom:18vh;transform:none}
     .hero .num{font-size:52px}
-    .beams{gap:10px}.beam .bl{font-size:12px;margin-bottom:5px}.beam .bl b em{font-size:16px}.beam .bl small{font-size:12px;margin-left:7px;padding-left:7px}.vnote{font-size:10.5px}
+    .beams{gap:10px}.beam .bl{font-size:12px;margin-bottom:5px}
     .nav{bottom:8vh}
     .keys{display:none}
   }
@@ -427,8 +423,8 @@ const PRODUCTS = [
 
   /* ---------- chapters & steps (data from the Google Forms summary) ---------- */
   // multi: multiple answers allowed; single: one answer, rows carry their own colour
-  const multi = (q, n, who, h, rows, extra, hero) => ({ k: `Chapter IV · ${q} · ${n} ${who} · multiple answers`, h, b: extra || '', viz: { t: 'beams', n, rows, hero, note: `${n} ${who} answered · more than one answer allowed, so the percentages add up to more than 100%` } });
-  const single = (q, n, who, h, rows, extra, hero) => ({ k: `Chapter IV · ${q} · ${n} ${who}`, h, b: extra || '', viz: { t: 'beams', n, rows, hero, note: `${n} ${who} answered · one answer each` } });
+  const multi = (q, n, who, h, rows, extra, hero) => ({ k: `Chapter IV · ${q} · ${n} ${who} · multiple answers`, h, b: extra || '', viz: { t: 'beams', n, rows, hero } });
+  const single = (q, n, who, h, rows, extra, hero) => ({ k: `Chapter IV · ${q} · ${n} ${who}`, h, b: extra || '', viz: { t: 'beams', n, rows, hero } });
 
   // Section-select entries per chapter, in step order. locked: shown with "soon", no step yet.
   const S = (code, label, group) => ({ code, label, group });
@@ -817,7 +813,7 @@ const PRODUCTS = [
     const max = Math.max(...rows.map(r => r[1]));
     return '<div class="beams">' + rows.map(([lab, v, col], i) => {
       const c = col || (v === max ? WARM : ROSE);
-      return `<div class="beam${v === max ? ' top' : ''}${v === 0 ? ' zero' : ''}"><div class="bl"><span>${esc(lab)}</span><b><em>${v}</em><span class="of">/ ${n}</span><small>${pct(v, n)}</small></b></div>`
+      return `<div class="beam${v === max ? ' top' : ''}${v === 0 ? ' zero' : ''}"><div class="bl"><span>${esc(lab)}</span><b>${v}<small>${pct(v, n)}</small></b></div>`
         + `<div class="bt"><i style="--w:${(v / n * 100).toFixed(2)}%;--c:${c};transition-delay:${.35 + i * .09}s"></i></div></div>`;
     }).join('') + '</div>';
   };
@@ -836,7 +832,7 @@ const PRODUCTS = [
     const head = heroHTML(h.big, h.cap, h.rose, viz.moment);
     if (viz.t === 'chat') return head + '<div class="chat">' + viz.msgs.map(m => `<div class="msg"><div class="bub"><i class="dots"><b></b><b></b><b></b></i><p>${esc(m[0])}</p></div><span>${esc(m[1])}</span></div>`).join('') + '</div>';
     if (viz.t === 'part') return head + beamsHTML([[`${viz.v} of ${viz.n}`, viz.v, viz.color]], viz.n);
-    if (viz.t === 'beams') return head + beamsHTML(viz.rows, viz.n) + (viz.note ? `<p class="vnote">${esc(viz.note)}</p>` : '');
+    if (viz.t === 'beams') return head + beamsHTML(viz.rows, viz.n);
     return head;
   };
 
