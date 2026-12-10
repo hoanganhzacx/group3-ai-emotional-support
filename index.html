@@ -366,7 +366,7 @@
   <div id="panel" aria-live="polite"><div class="k" id="sk"></div><h2 id="sh"></h2><div class="b" id="sb"></div></div>
   <div id="viz"></div>
   <div class="nav">
-    <button class="arr" id="prevBtn" aria-label="Back">←</button>
+    <button class="arr" id="prevBtn" aria-label="Previous">←</button>
     <button class="arr" id="nextBtn" aria-label="Next">→</button>
     <div id="dots"></div>
     <span class="count" id="count"></span>
@@ -910,7 +910,7 @@ const PRODUCTS = [
     hub: '<span><kbd>↑</kbd><kbd>↓</kbd>Select</span><span><kbd>Enter</kbd>Play</span>',
     sect: '<span><kbd>↑</kbd><kbd>↓</kbd>Select</span><span><kbd>Enter</kbd>Play</span><span><kbd>Esc</kbd>Chapters</span>',
     clear: '<span><kbd>↑</kbd><kbd>↓</kbd>Select</span><span><kbd>Enter</kbd>Continue</span>',
-    stage: '<span><kbd>→</kbd>Next</span><span><kbd>Esc</kbd>Back to list</span>',
+    stage: '<span><kbd>←</kbd><kbd>→</kbd>Previous / Next</span><span><kbd>Esc</kbd>Back to list</span>',
     solo: '<span><kbd>→</kbd>Continue</span><span><kbd>Esc</kbd>Chapters</span>',
     ending: '<span><kbd>Enter</kbd>Continue</span><span><kbd>Esc</kbd>Chapters</span>'
   };
@@ -1098,18 +1098,27 @@ const PRODUCTS = [
     markChapter(i); seenStep.add(key(i, step));
     renderStep();
   };
-  // finishing a section: back to the list with the next one picked; once every section is seen, Chapter clear
+  // Next walks straight through the chapter's list (Q1 → Q2 → Q3 …); only after the last item does it leave:
+  // Chapter clear once every item is seen, otherwise back to the list with the first unseen one picked
+  const goStep = s => { st = s; seenStep.add(key(chi, s)); sfx('tick'); renderStep(); };
   const next = () => {
     if (busy) return;
     if (CH[chi].id === 'products') { wipe(showEnding); return; }
     if (!hasSect(chi)) { cleared.add(chi); wipe(toClear); return; }
-    if (!cleared.has(chi) && playable(chi).every(it => seenStep.has(key(chi, it.step)))) { cleared.add(chi); wipe(toClear); return; }
     const L = SX[chi]; let k = curIdx();
     do k++; while (k < L.length && L[k].locked);
-    if (k >= L.length) k = firstUnseen(chi);
-    wipe(() => toSect(chi, k));
+    if (k < L.length) { goStep(L[k].step); return; }
+    if (!cleared.has(chi) && playable(chi).every(it => seenStep.has(key(chi, it.step)))) { cleared.add(chi); wipe(toClear); return; }
+    wipe(() => toSect(chi, firstUnseen(chi)));
   };
-  const prev = () => { if (!busy) backToList(); };
+  // Previous steps back one item; before the first item it returns to the list
+  const prev = () => {
+    if (busy) return;
+    if (!hasSect(chi)) { backToList(); return; }
+    const L = SX[chi]; let k = curIdx();
+    do k--; while (k >= 0 && L[k].locked);
+    if (k >= 0) goStep(L[k].step); else backToList();
+  };
   $('#nextBtn').onclick = next; $('#prevBtn').onclick = prev;
   $('#startBtn').onclick = () => wipe(toHub);
   $('#menuBtn').onclick = () => { if (mode !== 'intro') { if (mode === 'stage' || mode === 'sect') sel = chi + 1; wipe(toHub); } };
@@ -1164,7 +1173,8 @@ const PRODUCTS = [
     }
     if (mode === 'stage') {
       if (['ArrowRight', ' ', 'Enter', 'PageDown', 'ArrowDown'].includes(k)) { e.preventDefault(); next(); }
-      else if (['ArrowLeft', 'PageUp', 'ArrowUp', 'Escape', 'Backspace'].includes(k)) { e.preventDefault(); prev(); }
+      else if (['ArrowLeft', 'PageUp', 'ArrowUp'].includes(k)) { e.preventDefault(); prev(); }
+      else if (['Escape', 'Backspace'].includes(k)) { e.preventDefault(); if (!busy) backToList(); }
       else if (k === 'm' || k === 'M') { sel = chi + 1; wipe(toHub); }
     }
   });
